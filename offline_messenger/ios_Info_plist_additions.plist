@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ios_Info_plist_additions.plist
+
+  This project doesn't include a full Xcode `ios/` project (Flutter
+  generates that scaffold via `flutter create .` — see SETUP.md). Once
+  that scaffold exists, open `ios/Runner/Info.plist` and merge in the
+  keys below, inside the outermost <dict> alongside Flutter's defaults.
+
+  iOS requires these usage-description strings or the app will crash
+  immediately when it touches Bluetooth APIs. The text is shown to the
+  user in the system permission prompt, so keep it human-readable.
+-->
+<plist version="1.0">
+<dict>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Offline Messenger uses Bluetooth to discover and connect to nearby devices so you can chat without an internet connection.</string>
+
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>Offline Messenger uses Bluetooth to discover and connect to nearby devices so you can chat without an internet connection.</string>
+
+    <!-- Only needed if you keep ACCESS_FINE_LOCATION-equivalent behavior;
+         iOS BLE scanning itself does not require location permission the
+         way older Android does, so this is commented out by default. -->
+    <!--
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Offline Messenger may use your location to help discover nearby Bluetooth devices.</string>
+    -->
+
+    <!-- Allows BLE scanning to continue briefly in the background, e.g.
+         while the user switches apps mid-handshake. Optional. -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>bluetooth-central</string>
+        <string>bluetooth-peripheral</string>
+    </array>
+</dict>
+</plist>
